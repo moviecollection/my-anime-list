@@ -43,8 +43,9 @@
         /// Search for anime.
         /// </summary>
         /// <param name="search">An instance of the <see cref="NewAnimeSearch"/> class.</param>
-        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<BaseNode<Anime>>>> GetAnimeListAsync(NewAnimeSearch search)
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
+        /// <returns>A <see cref="Task{HttpResponse}"/> representing the asynchronous operation.</returns>
+        public Task<HttpResponse<PagedResult<BaseNode<Anime>>>> GetAnimeListAsync(NewAnimeSearch search, CancellationToken cancellationToken = default)
         {
             if (search is null)
             {
@@ -73,15 +74,16 @@
                 parameters.Add("fields", string.Join(",", search.Fields));
             }
 
-            return GetJsonAsync<PagedResult<BaseNode<Anime>>>("/v2/anime", parameters);
+            return GetJsonAsync<PagedResult<BaseNode<Anime>>>("/v2/anime", parameters, null, cancellationToken);
         }
 
         /// <summary>
         /// Get the details about an anime.
         /// </summary>
-        /// <param name="search">An instance of the <see cref="NewAnimeSearch"/> class.</param>
-        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<AnimeDetails>> GetAnimeDetailsAsync(NewAnimeDetails search)
+        /// <param name="search">An instance of the <see cref="NewAnimeDetails"/> class.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
+        /// <returns>A <see cref="Task{HttpResponse}"/> representing the asynchronous operation.</returns>
+        public Task<HttpResponse<AnimeDetails>> GetAnimeDetailsAsync(NewAnimeDetails search, CancellationToken cancellationToken = default)
         {
             if (search is null)
             {
@@ -101,15 +103,16 @@
             }
 
             // TODO: Add the token.
-            return GetJsonAsync<AnimeDetails>($"/v2/anime/{search.AnimeId}", parameters);
+            return GetJsonAsync<AnimeDetails>($"/v2/anime/{search.AnimeId}", parameters, null, cancellationToken);
         }
 
         /// <summary>
         /// Get the anime rankings.
         /// </summary>
-        /// <param name="search">An instance of the <see cref="NewAnimeSearch"/> class.</param>
-        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<RankingNode<Anime>>>> GetAnimeRankingsAsync(NewAnimeRanking search)
+        /// <param name="search">An instance of the <see cref="NewAnimeRanking"/> class.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
+        /// <returns>A <see cref="Task{HttpResponse}"/> representing the asynchronous operation.</returns>
+        public Task<HttpResponse<PagedResult<RankingNode<Anime>>>> GetAnimeRankingsAsync(NewAnimeRanking search, CancellationToken cancellationToken = default)
         {
             if (search is null)
             {
@@ -138,15 +141,16 @@
                 parameters.Add("fields", string.Join(",", search.Fields));
             }
 
-            return GetJsonAsync<PagedResult<RankingNode<Anime>>>("/v2/anime/ranking", parameters);
+            return GetJsonAsync<PagedResult<RankingNode<Anime>>>("/v2/anime/ranking", parameters, null, cancellationToken);
         }
 
         /// <summary>
         /// Get seasonal anime.
         /// </summary>
         /// <param name="search">An instance of the <see cref="NewAnimeSeasonal"/> class.</param>
-        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<SeasonalResult<BaseNode<Anime>>>> GetAnimeSeasonalAsync(NewAnimeSeasonal search)
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
+        /// <returns>A <see cref="Task{HttpResponse}"/> representing the asynchronous operation.</returns>
+        public Task<HttpResponse<SeasonalResult<BaseNode<Anime>>>> GetAnimeSeasonalAsync(NewAnimeSeasonal search, CancellationToken cancellationToken = default)
         {
             if (search is null)
             {
@@ -180,7 +184,7 @@
                 parameters.Add("fields", string.Join(",", search.Fields));
             }
 
-            return GetJsonAsync<SeasonalResult<BaseNode<Anime>>>($"/v2/anime/season/{search.Year}/{search.SeasonName}", parameters);
+            return GetJsonAsync<SeasonalResult<BaseNode<Anime>>>($"/v2/anime/season/{search.Year}/{search.SeasonName}", parameters, null, cancellationToken);
         }
 
         // TODO: Add the missing methods.
@@ -198,7 +202,7 @@
             return builder.ToString();
         }
 
-        private async Task<HttpResponse<T>> GetJsonAsync<T>(string requestUrl, Dictionary<string, object>? parameters = null, string? token = null, CancellationToken cancellationToken = default)
+        private async Task<HttpResponse<T>> GetJsonAsync<T>(string requestUrl, Dictionary<string, object>? parameters, string? token, CancellationToken cancellationToken)
             where T : Response
         {
             string url = _options.ApiAddress + requestUrl;
@@ -214,7 +218,7 @@
                 .ConfigureAwait(false);
         }
 
-        private async Task<HttpResponse<T>> SendRequestAsync<T>(HttpRequestMessage request, string? token = null, CancellationToken cancellationToken = default)
+        private async Task<HttpResponse<T>> SendRequestAsync<T>(HttpRequestMessage request, string? token, CancellationToken cancellationToken)
             where T : Response
         {
             request.Headers.Add("X-MAL-CLIENT-ID", _options.ApiKey);

@@ -26,10 +26,10 @@ namespace MovieCollection.MyAnimeList
     public class MyAnimeListService
     {
         public MyAnimeListService(System.Net.Http.HttpClient httpClient, MovieCollection.MyAnimeList.MyAnimeListOptions options) { }
-        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.AnimeDetails>> GetAnimeDetailsAsync(MovieCollection.MyAnimeList.Models.NewAnimeDetails search) { }
-        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.PagedResult<MovieCollection.MyAnimeList.Models.BaseNode<MovieCollection.MyAnimeList.Models.Anime>>>> GetAnimeListAsync(MovieCollection.MyAnimeList.Models.NewAnimeSearch search) { }
-        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.PagedResult<MovieCollection.MyAnimeList.Models.RankingNode<MovieCollection.MyAnimeList.Models.Anime>>>> GetAnimeRankingsAsync(MovieCollection.MyAnimeList.Models.NewAnimeRanking search) { }
-        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.SeasonalResult<MovieCollection.MyAnimeList.Models.BaseNode<MovieCollection.MyAnimeList.Models.Anime>>>> GetAnimeSeasonalAsync(MovieCollection.MyAnimeList.Models.NewAnimeSeasonal search) { }
+        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.AnimeDetails>> GetAnimeDetailsAsync(MovieCollection.MyAnimeList.Models.NewAnimeDetails search, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.PagedResult<MovieCollection.MyAnimeList.Models.BaseNode<MovieCollection.MyAnimeList.Models.Anime>>>> GetAnimeListAsync(MovieCollection.MyAnimeList.Models.NewAnimeSearch search, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.PagedResult<MovieCollection.MyAnimeList.Models.RankingNode<MovieCollection.MyAnimeList.Models.Anime>>>> GetAnimeRankingsAsync(MovieCollection.MyAnimeList.Models.NewAnimeRanking search, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.SeasonalResult<MovieCollection.MyAnimeList.Models.BaseNode<MovieCollection.MyAnimeList.Models.Anime>>>> GetAnimeSeasonalAsync(MovieCollection.MyAnimeList.Models.NewAnimeSeasonal search, System.Threading.CancellationToken cancellationToken = default) { }
     }
 }
 namespace MovieCollection.MyAnimeList.Models
