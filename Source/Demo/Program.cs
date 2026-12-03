@@ -62,12 +62,21 @@ async Task GetAnimeListAsync()
 
     var result = await service.GetAnimeListAsync(search);
 
-    foreach (var item in result.Data)
+    Console.WriteLine($"IsSuccessStatusCode: {result.IsSuccessStatusCode}");
+    Console.WriteLine($"StatusCode: {result.StatusCode}");
+    Console.WriteLine();
+
+    if (!result.IsSuccessStatusCode || result.Response is null)
+    {
+        return;
+    }
+
+    foreach (var item in result.Response.Data)
     {
         Console.WriteLine($"Id: {item.Node.Id}");
         Console.WriteLine($"Title: {item.Node.Title}");
         Console.WriteLine($"Main Picture (Medium): {item.Node.MainPicture.Medium}");
-        Console.WriteLine($"Main Picture (Large): {item.Node.MainPicture.Medium}");
+        Console.WriteLine($"Main Picture (Large): {item.Node.MainPicture.Large}");
 
         Console.WriteLine();
     }
@@ -81,8 +90,82 @@ async Task GetAnimeDetailsAsync()
         Fields = AnimeFields.All,
     };
 
-    var item = await service.GetAnimeDetailsAsync(search);
+    var result = await service.GetAnimeDetailsAsync(search);
 
+    Console.WriteLine($"IsSuccessStatusCode: {result.IsSuccessStatusCode}");
+    Console.WriteLine($"StatusCode: {result.StatusCode}");
+    Console.WriteLine();
+
+    if (result.IsSuccessStatusCode && result.Response is not null)
+    {
+        Print(result.Response);
+    }
+}
+
+async Task GetAnimeRankingsAsync()
+{
+    var search = new NewAnimeRanking
+    {
+        RankingType = "all",
+    };
+
+    var result = await service.GetAnimeRankingsAsync(search);
+
+    Console.WriteLine($"IsSuccessStatusCode: {result.IsSuccessStatusCode}");
+    Console.WriteLine($"StatusCode: {result.StatusCode}");
+    Console.WriteLine();
+
+    if (!result.IsSuccessStatusCode || result.Response is null)
+    {
+        return;
+    }
+
+    foreach (var item in result.Response.Data)
+    {
+        Console.WriteLine($"Id: {item.Node.Id}");
+        Console.WriteLine($"Title: {item.Node.Title}");
+        Console.WriteLine($"Rank: {item.Ranking.Rank}");
+
+        Console.WriteLine();
+    }
+}
+
+async Task GetAnimeSeasonalAsync()
+{
+    var search = new NewAnimeSeasonal
+    {
+        Year = 2023,
+        SeasonName = "summer",
+    };
+
+    var result = await service.GetAnimeSeasonalAsync(search);
+
+    Console.WriteLine($"IsSuccessStatusCode: {result.IsSuccessStatusCode}");
+    Console.WriteLine($"StatusCode: {result.StatusCode}");
+    Console.WriteLine();
+
+    if (!result.IsSuccessStatusCode || result.Response is null)
+    {
+        return;
+    }
+
+    Console.WriteLine(result.Response.Season.Year);
+    Console.WriteLine(result.Response.Season.SeasonName);
+    Console.WriteLine();
+
+    foreach (var item in result.Response.Data)
+    {
+        Console.WriteLine($"Id: {item.Node.Id}");
+        Console.WriteLine($"Title: {item.Node.Title}");
+        Console.WriteLine($"Source: {item.Node.Source}");
+        Console.WriteLine($"Background: {item.Node.Background}");
+
+        Console.WriteLine();
+    }
+}
+
+static void Print(AnimeDetails item)
+{
     Console.WriteLine($"Id: {item.Id}");
     Console.WriteLine($"Title: {item.Title}");
 
@@ -118,51 +201,7 @@ async Task GetAnimeDetailsAsync()
 
     Console.WriteLine($"Background: {item.Background}");
     Console.WriteLine($"Main Picture (Medium): {item.MainPicture.Medium}");
-    Console.WriteLine($"Main Picture (Large): {item.MainPicture.Medium}");
+    Console.WriteLine($"Main Picture (Large): {item.MainPicture.Large}");
 
     Console.WriteLine();
-}
-
-async Task GetAnimeRankingsAsync()
-{
-    var search = new NewAnimeRanking
-    {
-        RankingType = "all",
-    };
-
-    var result = await service.GetAnimeRankingsAsync(search);
-
-    foreach (var item in result.Data)
-    {
-        Console.WriteLine($"Id: {item.Node.Id}");
-        Console.WriteLine($"Title: {item.Node.Title}");
-        Console.WriteLine($"Rank: {item.Ranking.Rank}");
-
-        Console.WriteLine();
-    }
-}
-
-async Task GetAnimeSeasonalAsync()
-{
-    var search = new NewAnimeSeasonal
-    {
-        Year = 2023,
-        SeasonName = "summer",
-    };
-
-    var result = await service.GetAnimeSeasonalAsync(search);
-
-    Console.WriteLine(result.Season.Year);
-    Console.WriteLine(result.Season.SeasonName);
-    Console.WriteLine();
-
-    foreach (var item in result.Data)
-    {
-        Console.WriteLine($"Id: {item.Node.Id}");
-        Console.WriteLine($"Title: {item.Node.Title}");
-        Console.WriteLine($"Source: {item.Node.Source}");
-        Console.WriteLine($"Background: {item.Node.Background}");
-
-        Console.WriteLine();
-    }
 }

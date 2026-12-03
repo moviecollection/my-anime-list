@@ -5,6 +5,7 @@
     using System.Net.Http;
     using System.Net.Http.Headers;
     using System.Text;
+    using System.Threading;
     using System.Threading.Tasks;
     using MovieCollection.MyAnimeList.Models;
     using Newtonsoft.Json;
@@ -43,7 +44,7 @@
         /// </summary>
         /// <param name="search">An instance of the <see cref="NewAnimeSearch"/> class.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<PagedResult<BaseNode<Anime>>?> GetAnimeListAsync(NewAnimeSearch search)
+        public Task<HttpResponse<PagedResult<BaseNode<Anime>>>> GetAnimeListAsync(NewAnimeSearch search)
         {
             if (search is null)
             {
@@ -80,7 +81,7 @@
         /// </summary>
         /// <param name="search">An instance of the <see cref="NewAnimeSearch"/> class.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<AnimeDetails?> GetAnimeDetailsAsync(NewAnimeDetails search)
+        public Task<HttpResponse<AnimeDetails>> GetAnimeDetailsAsync(NewAnimeDetails search)
         {
             if (search is null)
             {
@@ -108,7 +109,7 @@
         /// </summary>
         /// <param name="search">An instance of the <see cref="NewAnimeSearch"/> class.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<PagedResult<RankingNode<Anime>>?> GetAnimeRankingsAsync(NewAnimeRanking search)
+        public Task<HttpResponse<PagedResult<RankingNode<Anime>>>> GetAnimeRankingsAsync(NewAnimeRanking search)
         {
             if (search is null)
             {
@@ -145,7 +146,7 @@
         /// </summary>
         /// <param name="search">An instance of the <see cref="NewAnimeSeasonal"/> class.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<SeasonalResult<BaseNode<Anime>>?> GetAnimeSeasonalAsync(NewAnimeSeasonal search)
+        public Task<HttpResponse<SeasonalResult<BaseNode<Anime>>>> GetAnimeSeasonalAsync(NewAnimeSeasonal search)
         {
             if (search is null)
             {
@@ -197,7 +198,7 @@
             return builder.ToString();
         }
 
-        private async Task<T?> GetJsonAsync<T>(string requestUrl, Dictionary<string, object>? parameters = null, string? token = null)
+        private async Task<HttpResponse<T>> GetJsonAsync<T>(string requestUrl, Dictionary<string, object>? parameters = null, string? token = null, CancellationToken cancellationToken = default)
             where T : Response
         {
             string url = _options.ApiAddress + requestUrl;
@@ -209,11 +210,11 @@
 
             using var request = new HttpRequestMessage(HttpMethod.Get, url);
 
-            return await SendRequestAsync<T>(request, token)
+            return await SendRequestAsync<T>(request, token, cancellationToken)
                 .ConfigureAwait(false);
         }
 
-        private async Task<T?> SendRequestAsync<T>(HttpRequestMessage request, string? token = null)
+        private async Task<HttpResponse<T>> SendRequestAsync<T>(HttpRequestMessage request, string? token = null, CancellationToken cancellationToken = default)
             where T : Response
         {
             request.Headers.Add("X-MAL-CLIENT-ID", _options.ApiKey);
@@ -232,13 +233,23 @@
 
             request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-            using var response = await _httpClient.SendAsync(request)
+            using var response = await _httpClient.SendAsync(request, cancellationToken)
                 .ConfigureAwait(false);
 
-            string json = await response.Content.ReadAsStringAsync()
+            string json = await response.Content
+#if NET5_0_OR_GREATER
+                .ReadAsStringAsync(cancellationToken)
+#else
+                .ReadAsStringAsync()
+#endif
                 .ConfigureAwait(false);
 
-            return JsonConvert.DeserializeObject<T>(json);
+            return new HttpResponse<T>
+            {
+                Response = JsonConvert.DeserializeObject<T>(json),
+                IsSuccessStatusCode = response.IsSuccessStatusCode,
+                StatusCode = response.StatusCode,
+            };
         }
     }
 }

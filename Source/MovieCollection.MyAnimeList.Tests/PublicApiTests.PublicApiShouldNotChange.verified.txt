@@ -26,10 +26,10 @@ namespace MovieCollection.MyAnimeList
     public class MyAnimeListService
     {
         public MyAnimeListService(System.Net.Http.HttpClient httpClient, MovieCollection.MyAnimeList.MyAnimeListOptions options) { }
-        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.AnimeDetails?> GetAnimeDetailsAsync(MovieCollection.MyAnimeList.Models.NewAnimeDetails search) { }
-        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.PagedResult<MovieCollection.MyAnimeList.Models.BaseNode<MovieCollection.MyAnimeList.Models.Anime>>?> GetAnimeListAsync(MovieCollection.MyAnimeList.Models.NewAnimeSearch search) { }
-        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.PagedResult<MovieCollection.MyAnimeList.Models.RankingNode<MovieCollection.MyAnimeList.Models.Anime>>?> GetAnimeRankingsAsync(MovieCollection.MyAnimeList.Models.NewAnimeRanking search) { }
-        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.SeasonalResult<MovieCollection.MyAnimeList.Models.BaseNode<MovieCollection.MyAnimeList.Models.Anime>>?> GetAnimeSeasonalAsync(MovieCollection.MyAnimeList.Models.NewAnimeSeasonal search) { }
+        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.AnimeDetails>> GetAnimeDetailsAsync(MovieCollection.MyAnimeList.Models.NewAnimeDetails search) { }
+        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.PagedResult<MovieCollection.MyAnimeList.Models.BaseNode<MovieCollection.MyAnimeList.Models.Anime>>>> GetAnimeListAsync(MovieCollection.MyAnimeList.Models.NewAnimeSearch search) { }
+        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.PagedResult<MovieCollection.MyAnimeList.Models.RankingNode<MovieCollection.MyAnimeList.Models.Anime>>>> GetAnimeRankingsAsync(MovieCollection.MyAnimeList.Models.NewAnimeRanking search) { }
+        public System.Threading.Tasks.Task<MovieCollection.MyAnimeList.Models.HttpResponse<MovieCollection.MyAnimeList.Models.SeasonalResult<MovieCollection.MyAnimeList.Models.BaseNode<MovieCollection.MyAnimeList.Models.Anime>>>> GetAnimeSeasonalAsync(MovieCollection.MyAnimeList.Models.NewAnimeSeasonal search) { }
     }
 }
 namespace MovieCollection.MyAnimeList.Models
@@ -197,6 +197,13 @@ namespace MovieCollection.MyAnimeList.Models
         public int Id { get; set; }
         [Newtonsoft.Json.JsonProperty("name")]
         public string? Name { get; set; }
+    }
+    public class HttpResponse<T>
+    {
+        public HttpResponse() { }
+        public bool IsSuccessStatusCode { get; }
+        public T Response { get; }
+        public System.Net.HttpStatusCode StatusCode { get; }
     }
     public class NewAnimeDetails
     {
