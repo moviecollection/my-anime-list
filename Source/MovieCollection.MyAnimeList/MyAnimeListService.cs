@@ -119,12 +119,15 @@
                 throw new ArgumentNullException(nameof(search));
             }
 
-            var parameters = new Dictionary<string, object>();
-
-            if (!string.IsNullOrEmpty(search.RankingType))
+            if (string.IsNullOrEmpty(search.RankingType))
             {
-                parameters.Add("ranking_type", search.RankingType);
+                throw new ArgumentException($"'{nameof(search.RankingType)}' cannot be null or empty.", nameof(search));
             }
+
+            var parameters = new Dictionary<string, object>
+            {
+                ["ranking_type"] = search.RankingType,
+            };
 
             if (search.Limit.HasValue)
             {
@@ -155,6 +158,11 @@
             if (search is null)
             {
                 throw new ArgumentNullException(nameof(search));
+            }
+
+            if (!search.Year.HasValue)
+            {
+                throw new ArgumentException($"'{nameof(search.Year)}' cannot be null.", nameof(search));
             }
 
             if (string.IsNullOrEmpty(search.SeasonName))

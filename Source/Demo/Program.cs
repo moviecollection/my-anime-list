@@ -75,8 +75,8 @@ async Task GetAnimeListAsync()
     {
         Console.WriteLine($"Id: {item.Node.Id}");
         Console.WriteLine($"Title: {item.Node.Title}");
-        Console.WriteLine($"Main Picture (Medium): {item.Node.MainPicture.Medium}");
-        Console.WriteLine($"Main Picture (Large): {item.Node.MainPicture.Large}");
+        Console.WriteLine($"MainPicture (Medium): {item.Node.MainPicture.Medium}");
+        Console.WriteLine($"MainPicture (Large): {item.Node.MainPicture.Large}");
 
         Console.WriteLine();
     }
@@ -158,7 +158,7 @@ async Task GetAnimeSeasonalAsync()
         Console.WriteLine($"Id: {item.Node.Id}");
         Console.WriteLine($"Title: {item.Node.Title}");
         Console.WriteLine($"Source: {item.Node.Source}");
-        Console.WriteLine($"Background: {item.Node.Background}");
+        Console.WriteLine($"MainPicture (Large): {item.Node.MainPicture.Large}");
 
         Console.WriteLine();
     }
@@ -200,8 +200,8 @@ static void Print(AnimeDetails item)
     Console.WriteLine($"Rating: {item.Rating}");
 
     Console.WriteLine($"Background: {item.Background}");
-    Console.WriteLine($"Main Picture (Medium): {item.MainPicture.Medium}");
-    Console.WriteLine($"Main Picture (Large): {item.MainPicture.Large}");
+    Console.WriteLine($"MainPicture (Medium): {item.MainPicture.Medium}");
+    Console.WriteLine($"MainPicture (Large): {item.MainPicture.Large}");
 
     Console.WriteLine();
 }

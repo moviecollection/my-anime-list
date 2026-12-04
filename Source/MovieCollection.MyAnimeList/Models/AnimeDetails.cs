@@ -54,19 +54,19 @@
         /// Gets or sets the number of users who have this work in their list.
         /// </summary>
         [JsonProperty("num_list_users")]
-        public int NumListUsers { get; set; }
+        public int? NumListUsers { get; set; }
 
         [JsonProperty("num_scoring_users")]
-        public int NumScoringUsers { get; set; }
+        public int? NumScoringUsers { get; set; }
 
         [JsonProperty("nsfw")]
         public string? Nsfw { get; set; }
 
         [JsonProperty("created_at")]
-        public DateTimeOffset CreatedAt { get; set; }
+        public DateTimeOffset? CreatedAt { get; set; }
 
         [JsonProperty("updated_at")]
-        public DateTimeOffset UpdatedAt { get; set; }
+        public DateTimeOffset? UpdatedAt { get; set; }
 
         [JsonProperty("media_type")]
         public string? MediaType { get; set; }
@@ -80,7 +80,7 @@
         // TODO: MyListStatus.
 
         [JsonProperty("num_episodes")]
-        public int NumEpisodes { get; set; }
+        public int? NumEpisodes { get; set; }
 
         [JsonProperty("start_season")]
         public Season? StartSeason { get; set; }

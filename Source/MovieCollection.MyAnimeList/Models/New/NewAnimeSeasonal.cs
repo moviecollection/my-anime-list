@@ -10,7 +10,7 @@
         /// <summary>
         /// Gets or sets the year.
         /// </summary>
-        public int Year { get; set; }
+        public int? Year { get; set; }
 
         /// <summary>
         /// Gets or sets the season.

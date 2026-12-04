@@ -51,12 +51,10 @@ namespace MovieCollection.MyAnimeList.Models
         public MovieCollection.MyAnimeList.Models.AlternativeTitles? AlternativeTitles { get; set; }
         [Newtonsoft.Json.JsonProperty("average_episode_duration")]
         public int? AverageEpisodeDuration { get; set; }
-        [Newtonsoft.Json.JsonProperty("background")]
-        public string? Background { get; set; }
         [Newtonsoft.Json.JsonProperty("broadcast")]
         public MovieCollection.MyAnimeList.Models.Broadcast? Broadcast { get; set; }
         [Newtonsoft.Json.JsonProperty("created_at")]
-        public System.DateTimeOffset CreatedAt { get; set; }
+        public System.DateTimeOffset? CreatedAt { get; set; }
         [Newtonsoft.Json.JsonProperty("end_date")]
         public string? EndDate { get; set; }
         [Newtonsoft.Json.JsonProperty("genres")]
@@ -68,31 +66,23 @@ namespace MovieCollection.MyAnimeList.Models
         [Newtonsoft.Json.JsonProperty("nsfw")]
         public string? Nsfw { get; set; }
         [Newtonsoft.Json.JsonProperty("num_episodes")]
-        public int NumEpisodes { get; set; }
+        public int? NumEpisodes { get; set; }
         [Newtonsoft.Json.JsonProperty("num_list_users")]
-        public int NumListUsers { get; set; }
+        public int? NumListUsers { get; set; }
         [Newtonsoft.Json.JsonProperty("num_scoring_users")]
-        public int NumScoringUsers { get; set; }
-        [Newtonsoft.Json.JsonProperty("pictures")]
-        public System.Collections.Generic.List<MovieCollection.MyAnimeList.Models.Picture>? Pictures { get; set; }
+        public int? NumScoringUsers { get; set; }
         [Newtonsoft.Json.JsonProperty("popularity")]
         public int? Popularity { get; set; }
         [Newtonsoft.Json.JsonProperty("rank")]
         public int? Rank { get; set; }
         [Newtonsoft.Json.JsonProperty("rating")]
         public string? Rating { get; set; }
-        [Newtonsoft.Json.JsonProperty("recommendations")]
-        public System.Collections.Generic.List<MovieCollection.MyAnimeList.Models.Recommendation>? Recommendations { get; set; }
-        [Newtonsoft.Json.JsonProperty("related_anime")]
-        public System.Collections.Generic.List<MovieCollection.MyAnimeList.Models.RelatedAnime>? RelatedAnime { get; set; }
         [Newtonsoft.Json.JsonProperty("source")]
         public string? Source { get; set; }
         [Newtonsoft.Json.JsonProperty("start_date")]
         public string? StartDate { get; set; }
         [Newtonsoft.Json.JsonProperty("start_season")]
         public MovieCollection.MyAnimeList.Models.Season? StartSeason { get; set; }
-        [Newtonsoft.Json.JsonProperty("statistics")]
-        public MovieCollection.MyAnimeList.Models.Statistics? Statistics { get; set; }
         [Newtonsoft.Json.JsonProperty("status")]
         public string? Status { get; set; }
         [Newtonsoft.Json.JsonProperty("studios")]
@@ -100,7 +90,7 @@ namespace MovieCollection.MyAnimeList.Models
         [Newtonsoft.Json.JsonProperty("synopsis")]
         public string? Synopsis { get; set; }
         [Newtonsoft.Json.JsonProperty("updated_at")]
-        public System.DateTimeOffset UpdatedAt { get; set; }
+        public System.DateTimeOffset? UpdatedAt { get; set; }
     }
     public class AnimeDetails : MovieCollection.MyAnimeList.Models.Response
     {
@@ -114,7 +104,7 @@ namespace MovieCollection.MyAnimeList.Models
         [Newtonsoft.Json.JsonProperty("broadcast")]
         public MovieCollection.MyAnimeList.Models.Broadcast? Broadcast { get; set; }
         [Newtonsoft.Json.JsonProperty("created_at")]
-        public System.DateTimeOffset CreatedAt { get; set; }
+        public System.DateTimeOffset? CreatedAt { get; set; }
         [Newtonsoft.Json.JsonProperty("end_date")]
         public string? EndDate { get; set; }
         [Newtonsoft.Json.JsonProperty("genres")]
@@ -130,11 +120,11 @@ namespace MovieCollection.MyAnimeList.Models
         [Newtonsoft.Json.JsonProperty("nsfw")]
         public string? Nsfw { get; set; }
         [Newtonsoft.Json.JsonProperty("num_episodes")]
-        public int NumEpisodes { get; set; }
+        public int? NumEpisodes { get; set; }
         [Newtonsoft.Json.JsonProperty("num_list_users")]
-        public int NumListUsers { get; set; }
+        public int? NumListUsers { get; set; }
         [Newtonsoft.Json.JsonProperty("num_scoring_users")]
-        public int NumScoringUsers { get; set; }
+        public int? NumScoringUsers { get; set; }
         [Newtonsoft.Json.JsonProperty("pictures")]
         public System.Collections.Generic.List<MovieCollection.MyAnimeList.Models.Picture>? Pictures { get; set; }
         [Newtonsoft.Json.JsonProperty("popularity")]
@@ -164,7 +154,7 @@ namespace MovieCollection.MyAnimeList.Models
         [Newtonsoft.Json.JsonProperty("title")]
         public string? Title { get; set; }
         [Newtonsoft.Json.JsonProperty("updated_at")]
-        public System.DateTimeOffset UpdatedAt { get; set; }
+        public System.DateTimeOffset? UpdatedAt { get; set; }
     }
     public class BaseAnime
     {
@@ -226,7 +216,7 @@ namespace MovieCollection.MyAnimeList.Models
         public NewAnimeSeasonal() { }
         public string SeasonName { get; set; }
         public string? Sort { get; set; }
-        public int Year { get; set; }
+        public int? Year { get; set; }
     }
     public class NewSearchBase
     {
@@ -248,6 +238,8 @@ namespace MovieCollection.MyAnimeList.Models
         public Paging() { }
         [Newtonsoft.Json.JsonProperty("next")]
         public System.Uri? Next { get; set; }
+        [Newtonsoft.Json.JsonProperty("previous")]
+        public System.Uri? Previous { get; set; }
     }
     public class Picture
     {
@@ -260,6 +252,8 @@ namespace MovieCollection.MyAnimeList.Models
     public class Ranking
     {
         public Ranking() { }
+        [Newtonsoft.Json.JsonProperty("previous_rank")]
+        public int? PreviousRank { get; set; }
         [Newtonsoft.Json.JsonProperty("rank")]
         public int Rank { get; set; }
     }
