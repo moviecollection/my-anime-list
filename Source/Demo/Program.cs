@@ -58,6 +58,7 @@ async Task GetAnimeListAsync()
     var search = new NewAnimeSearch
     {
         Query = "jjk",
+        // Fields = AnimeFields.ForList,
     };
 
     var result = await service.GetAnimeListAsync(search);

@@ -5,6 +5,7 @@ namespace MovieCollection.MyAnimeList
     public static class AnimeFields
     {
         public static string[] All { get; }
+        public static string[] ForList { get; }
     }
     public static class AnimeMediaTypes
     {

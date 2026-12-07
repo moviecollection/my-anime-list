@@ -6,10 +6,24 @@
     public static class AnimeFields
     {
         /// <summary>
-        /// Gets all of the anime fields.
+        /// Gets all of the anime fields that can be included in non-list endpoints.
         /// </summary>
-        public static string[] All => new[]
-        {
+        public static string[] All =>
+        [
+            .. ForList,
+            "pictures",
+            "background",
+            "related_anime",
+            "related_manga",
+            "recommendations",
+            "statistics",
+        ];
+
+        /// <summary>
+        /// Gets the anime fields that can be included in the list endpoints.
+        /// </summary>
+        public static string[] ForList =>
+        [
             "alternative_titles",
             "start_date",
             "end_date",
@@ -33,12 +47,6 @@
             "average_episode_duration",
             "rating",
             "studios",
-            "pictures",
-            "background",
-            "related_anime",
-            "related_manga",
-            "recommendations",
-            "statistics",
-        };
+        ];
     }
 }
